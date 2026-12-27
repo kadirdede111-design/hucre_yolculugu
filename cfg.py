@@ -1,6 +1,6 @@
 FPS=24;D=0.7
 import os
-U=os.path.join(os.path.dirname(os.path.abspath(__file__)),'klipler','')
+U=os.path.join(os.path.dirname(os.path.abspath(__file__)),'')
 # file, slot, speech lead, audio in, audio out, [(t,clip t)...], ambience gain
 S=[('sahne1',7.3,.9,0,6.3,[(0,0),(8,7.95)],.35),
 ('sahne2',7.0,.8,6.7,12.3,[(0,0),(7.7,7.7)],0),

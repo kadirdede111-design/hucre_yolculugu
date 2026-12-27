@@ -7,7 +7,7 @@ def rd(p,ch=1):
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac',str(ch),'-ar',str(R),'-'],capture_output=True).stdout,np.float32).reshape(-1,ch)
 def flt(x,k,f,ax=0):return sosfilt(butter(2,f,k,fs=R,output='sos'),x,axis=ax)
 def rms(x):return np.sqrt(np.mean(x**2))+1e-9
-v=rd(os.path.join(U,'..','anlatim.wav'))[:,0];V=np.zeros(N,np.float32)
+v=rd(U+'anlatim.wav')[:,0];V=np.zeros(N,np.float32)
 for i,s in enumerate(S):
     x=v[int(s[3]*R):int(s[4]*R)].copy();k=int(.02*R);x[:k]*=np.linspace(0,1,k);x[-k:]*=np.linspace(1,0,k)
     p=int((T[i]+s[2]+s[3]-ON[i])*R);p0=max(p,0);x=x[p0-p:];V[p0:p0+len(x)]+=x
